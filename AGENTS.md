@@ -18,6 +18,7 @@ blanked or replaced, preserving comments, blank lines and `export` prefixes. See
 - `src/gen_example_env/__init__.py` – exports `__version__` only.
 - `tests/test_core.py` – unit tests for parsing and each render mode.
 - `tests/test_cli.py` – end-to-end tests via `typer.testing.CliRunner`.
+- `benchmarks/` – pytest-codspeed benchmarks (`just bench`), run in CodSpeed CI by `.github/workflows/codspeed.yml`.
 
 ## Toolchain
 

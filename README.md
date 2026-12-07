@@ -2,6 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE.txt)
 ![AI-assisted, human-reviewed](https://img.shields.io/badge/AI--assisted-human--reviewed-2ea44f)
+[![CodSpeed](https://img.shields.io/endpoint?url=https://codspeed.io/badge.json)](https://app.codspeed.io/gokulyc/gen_example_env?utm_source=badge)
 
 > Built with the help of AI coding assistants; all code is human-reviewed and tested.
 
@@ -80,6 +81,18 @@ Large files are rendered roughly 10x faster than the earlier pure-Python version
 uv sync            # install runtime + dev dependencies (compiles the Rust extension)
 uv run pytest -q   # run the test suite
 just               # list shortcuts (test, run, build, bump, ...)
+```
+
+### Benchmarks
+
+`benchmarks/` holds [pytest-codspeed](https://codspeed.io/docs/benchmarks/python) benchmarks of parsing,
+rendering (each mode, small and large inputs) and the CLI end to end. The `CodSpeed` GitHub Actions workflow
+runs them in CPU simulation on every push to `main` and every pull request, and posts a performance report
+on the pull request.
+
+```bash
+just bench                                                         # quick local run
+codspeed run -m simulation -- uv run pytest benchmarks --codspeed  # measure with the CodSpeed CLI
 ```
 
 After editing `src/lib.rs`, `uv run ...` rebuilds the extension automatically (see `cache-keys` in

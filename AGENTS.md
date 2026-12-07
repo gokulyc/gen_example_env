@@ -13,6 +13,7 @@ blanked or replaced, preserving comments, blank lines and `export` prefixes. See
   `gen_example_env._core`. No I/O here; keep it pure and testable.
 - `src/gen_example_env/core.py` – thin Python layer: the `Mode` enum (Typer needs it) and wrappers that
   pass `mode.value` to `_core`; re-exports `Line`, `parse_env_lines`, `looks_secret`.
+- `src/gen_example_env/_core.pyi` – type stubs for `_core` (type checker can't read the `.so`); update when `src/lib.rs` exports change.
 - `src/gen_example_env/cli.py` – the Typer app (`app`) and the single `main` command. Only argument
   handling, file I/O and messaging live here.
 - `src/gen_example_env/__init__.py` – exports `__version__` only.

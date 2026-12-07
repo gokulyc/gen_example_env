@@ -7,6 +7,10 @@ sync:
 test:
     uv run pytest -q
 
+# run the CodSpeed benchmarks in benchmarks/
+bench *args:
+    uv run pytest benchmarks --codspeed {{args}}
+
 run *args:
     uv run gen_example_env {{args}}
 

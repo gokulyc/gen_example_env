@@ -19,6 +19,7 @@ gen_example_env = "gen_example_env.cli:app"
 [dependency-groups]
 dev = [
     "pytest>=8",
+    "pytest-codspeed>=5",
 ]
 
 [build-system]
